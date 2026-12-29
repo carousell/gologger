@@ -1,4 +1,4 @@
-// package log is the expose default logger instance
+// package log exposes the default logger instance
 package log
 
 import logger "github.com/carousell/gologger"

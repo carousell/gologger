@@ -10,7 +10,7 @@ import (
 	"go.uber.org/zap/zapcore"
 )
 
-// NewZapConfig read log config from environment
+// NewZapConfig reads log config from environment
 // default value will be used if env is invalid
 func NewZapConfig(name string) *zap.Config {
 	var (
@@ -132,7 +132,7 @@ func UnixMilliTimeEncoder(t time.Time, enc zapcore.PrimitiveArrayEncoder) {
 	enc.AppendInt64(t.UnixNano() / int64(time.Millisecond))
 }
 
-// getEnv get key environment variable if exist otherwise return defalutValue
+// getEnv gets key environment variable if it exists, otherwise returns def
 func getEnv(key string, def string) string {
 	value := os.Getenv(key)
 	if value == "" {

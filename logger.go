@@ -13,7 +13,7 @@ var NoLogFunc = func(_ string, _ ...interface{}) {}
 
 type LogFunc func(template string, args ...interface{})
 
-// Logger wrapper the base zap SugaredLogger for some extra features
+// Logger wraps the base zap SugaredLogger for some extra features
 type Logger struct {
 	prefix string
 	logger *zap.SugaredLogger
@@ -35,12 +35,12 @@ func MustNamed(name string) *Logger {
 	return log
 }
 
-// New register a wrapped zap logger with no name
+// New registers a wrapped zap logger with no name
 func New() (*Logger, error) {
 	return Named("")
 }
 
-// Named build a simple wrapped zap logger
+// Named builds a simple wrapped zap logger
 func Named(name string) (*Logger, error) {
 	logger, err := NewZap(name)
 	if err != nil {
@@ -51,7 +51,7 @@ func Named(name string) (*Logger, error) {
 	return log, nil
 }
 
-// Wrap wrap zap logger with pkg logger
+// Wrap wraps zap logger with pkg logger
 func Wrap(logger *zap.SugaredLogger) *Logger {
 	log := wrap(logger, "")
 	return log.Skip(1)
@@ -77,13 +77,13 @@ func (c *Logger) Unwrap() *zap.SugaredLogger {
 	return c.Skip(-1).logger
 }
 
-// Skip return new instances that increases the number of callers skipped by caller annotation
+// Skip returns a new instance that increases the number of callers skipped by caller annotation
 func (c *Logger) Skip(skip int) *Logger {
 	logger := c.logger.Desugar().WithOptions(zap.AddCallerSkip(skip)).Sugar()
 	return wrap(logger, c.prefix)
 }
 
-// AddHook add new hook to the core logger
+// AddHook adds a new hook to the core logger
 func (c *Logger) AddHook(fn func(e zapcore.Entry) error) *Logger {
 	logger := c.logger.Desugar().WithOptions(zap.Hooks(fn)).Sugar()
 	return wrap(logger, c.prefix)
@@ -99,7 +99,7 @@ func (c *Logger) Withf(template string, args ...interface{}) *Logger {
 	return wrap(c.logger, c.makeMsg(template, args))
 }
 
-// Withw makes new instance included additional context keys and values for later logs (prefer for json logs).
+// Withw makes new instance including additional context keys and values for later logs (prefer for json logs).
 func (c *Logger) Withw(keysAndValues ...interface{}) *Logger {
 	return wrap(c.logger.With(keysAndValues), c.prefix)
 }
@@ -253,7 +253,7 @@ func (c *Logger) Fatalw(msg string, keysAndValues ...interface{}) {
 	c.logger.Fatalw(c.makeMsg(msg, nil), keysAndValues...)
 }
 
-// Infod is like Infof but return a function to log message with duration.
+// Infod is like Infof but returns a function to log message with duration.
 func (c *Logger) Infod() LogFunc {
 	if !c.core.Enabled(zap.InfoLevel) {
 		return NoLogFunc
@@ -264,7 +264,7 @@ func (c *Logger) Infod() LogFunc {
 	}
 }
 
-// Warnd is like Warnf but return a function to log message with duration only if the duration is longer than expected
+// Warnd is like Warnf but returns a function to log message with duration only if the duration is longer than expected
 func (c *Logger) Warnd(dur time.Duration) LogFunc {
 	if !c.core.Enabled(zap.WarnLevel) {
 		return NoLogFunc
@@ -278,7 +278,7 @@ func (c *Logger) Warnd(dur time.Duration) LogFunc {
 	}
 }
 
-// Debugd is like Debugf but return a function to log message with duration.
+// Debugd is like Debugf but returns a function to log message with duration.
 func (c *Logger) Debugd() LogFunc {
 	if !c.core.Enabled(zap.DebugLevel) {
 		return NoLogFunc
@@ -289,7 +289,7 @@ func (c *Logger) Debugd() LogFunc {
 	}
 }
 
-// Autod return a function to log message with elapsed duration, log level could be debug or warn depended on duration time
+// Autod returns a function to log message with elapsed duration, log level could be debug or warn depending on duration time
 func (c *Logger) Autod(dur time.Duration) LogFunc {
 	if !c.core.Enabled(zap.WarnLevel) {
 		return NoLogFunc
